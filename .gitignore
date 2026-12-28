@@ -1,0 +1,4 @@
+/dist/
+/migrate-cli
+/mariadb-migrate-lite-vi
+*.test
