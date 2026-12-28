@@ -62,7 +62,7 @@ func files(pairs ...string) []Migration {
 var shop = []string{
 	"0001_create_customers.up.sql", "CREATE TABLE customers (id INT PRIMARY KEY, email VARCHAR(100) NOT NULL);",
 	"0001_create_customers.down.sql", "DROP TABLE customers;",
-	"0002_seed.up.sql", "INSERT INTO customers VALUES (1, 'a@example.com');\nINSERT INTO customers VALUES (2, 'b@example.com');",
+	"0002_seed.up.sql", "INSERT INTO customers (id, email) VALUES (1, 'a@example.com');\nINSERT INTO customers (id, email) VALUES (2, 'b@example.com');",
 	"0002_seed.down.sql", "DELETE FROM customers WHERE id IN (1, 2);",
 	"0003_add_status.up.sql", "ALTER TABLE customers ADD status VARCHAR(20) NOT NULL DEFAULT 'active';\nCREATE INDEX idx_status ON customers (status);",
 	"0003_add_status.down.sql", "ALTER TABLE customers DROP INDEX idx_status, DROP COLUMN status;",
@@ -142,8 +142,8 @@ func TestUpDownTargetAndDryRun(t *testing.T) {
 func TestFailedTransactionalMigrationRollsBack(t *testing.T) {
 	ctx := context.Background()
 	db := newDB(t)
-	m := &Migrator{DB: db, Migrations: files(append(shop[:4:4],
-		"0003_bad_dml.up.sql", "INSERT INTO customers VALUES (3, 'c@example.com');\nINSERT INTO no_such_table VALUES (1);")...)}
+	m := &Migrator{DB: db, Migrations: files(append(shop[:6:6],
+		"0003_bad_dml.up.sql", "INSERT INTO customers (id, email) VALUES (3, 'c@example.com');\nINSERT INTO no_such_table VALUES (1);")...)}
 	_, err := m.Up(ctx, 0)
 	if err == nil || !strings.Contains(err.Error(), "rolled back") {
 		t.Fatalf("expected a rolled back error, got %v", err)
@@ -185,7 +185,7 @@ func TestFailedDDLMarksDirtyUntilRepair(t *testing.T) {
 func TestChecksumAndOutOfOrder(t *testing.T) {
 	ctx := context.Background()
 	db := newDB(t)
-	m := &Migrator{DB: db, Migrations: files(shop[0], shop[1], shop[4], shop[5])} // versions 1 and 3
+	m := &Migrator{DB: db, Migrations: files(shop[0], shop[1], shop[8], shop[9])} // versions 1 and 3
 	if _, err := m.Up(ctx, 0); err != nil {
 		t.Fatal(err)
 	}
