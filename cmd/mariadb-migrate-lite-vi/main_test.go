@@ -20,6 +20,9 @@ func TestVersionAndErrors(t *testing.T) {
 	if code, out, _ := runCLI("version"); code != 0 || !strings.HasPrefix(out, "mariadb-migrate-lite-vi ") {
 		t.Fatalf("version: %d %q", code, out)
 	}
+	if code, out, _ := runCLI("-version"); code != 0 || !strings.HasPrefix(out, "mariadb-migrate-lite-vi ") {
+		t.Fatalf("-version: %d %q", code, out)
+	}
 	cases := []struct {
 		args []string
 		want string

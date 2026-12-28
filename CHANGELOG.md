@@ -11,7 +11,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Go library (`migrate.Load`, `migrate.Migrator`) and CLI with `up`, `down`,
-  `status`, `validate`, `repair`, `create`.
+  `status`, `validate`, `repair`, `create`, `version` (also `-version`).
 - Versioned `.up.sql` / `.down.sql` files with SHA-256 checksums, history table,
   `GET_LOCK` advisory lock, dry run, `-target`, out-of-order protection.
 - Transactions for DML-only migrations; statement-by-statement execution with a

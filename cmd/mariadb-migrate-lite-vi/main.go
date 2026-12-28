@@ -84,6 +84,7 @@ func parse(args []string, stderr io.Writer) (options, error) {
 	fs.BoolVar(&o.allowOutOfOrder, "allow-out-of-order", false, "apply pending migrations older than the latest applied one")
 	fs.DurationVar(&o.lockTimeout, "lock-timeout", 30*time.Second, "how long to wait for another migration run (GET_LOCK)")
 	fs.StringVar(&o.lang, "lang", "vi", "output language: vi or en")
+	showVersion := fs.Bool("version", false, "print the version (same as the version command)")
 	fs.Usage = func() {
 		fmt.Fprint(stderr, usage)
 		fs.PrintDefaults()
@@ -102,6 +103,9 @@ func parse(args []string, stderr io.Writer) (options, error) {
 	}
 	if o.lang != "vi" && o.lang != "en" {
 		return o, fmt.Errorf("-lang must be vi or en, got %q", o.lang)
+	}
+	if *showVersion {
+		positional = append([]string{"version"}, positional...)
 	}
 	if len(positional) == 0 {
 		fs.Usage()
